@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Materials &amp; Compounds · Darby Desk</title><link rel="icon" href="data:,"><link rel="stylesheet" href="screen.css"></head>
+<body><header><b>Darby Desk &nbsp; / &nbsp; Materials &amp; Compounds</b><span>LOCAL · 0.1</span></header>
+<main><section class="top"><div><small id="origin">Synthetic example</small><h1>Which samples fit?</h1>
+<p>Screen for low density, high stiffness and a cost ceiling. Inspect the trade-offs among eligible samples.</p></div>
+<div class="bar"><button id="sample">Reset example</button><button id="load">Import data</button><button id="save">Export JSON</button></div></section>
+<details id="panel"><summary>CSV or TSV · Format and import</summary>
+<p>Provide six columns with the headers shown below. Leave missing values blank. Use comparable test conditions and one currency throughout. Up to 500 rows and 1 MB in UTF-8.</p>
+<label>Paste a table or select a file <input id="file" type="file" accept=".csv,.tsv,.txt"></label>
+<textarea id="raw" rows="6" spellcheck="false" aria-label="Measurements"></textarea>
+<button id="apply">Use this table</button> <span id="error" role="alert"></span></details>
+<section class="work"><form id="limits"><small>Limits · inclusive</small>
+<label>Maximum density <span>kg/m³</span><input id="density" type="number" step="any" value="2000" required></label>
+<label>Minimum modulus <span>GPa</span><input id="modulus" type="number" step="any" value="8" required></label>
+<label>Maximum cost <span>per kg</span><input id="cost" type="number" step="any" value="25" required></label>
+<p id="validation" role="alert"></p>
+<p>Frontier samples have no eligible competitor that equals or improves all three properties and improves at least one.</p>
+</form><article><div class="bar"><strong id="count" aria-live="polite"></strong><span class="legend">◆ Frontier &nbsp; ● Eligible &nbsp; × Other</span></div>
+<svg id="plot" viewBox="0 0 620 265" role="img" aria-label="Density versus modulus. Exact measurements and reasons are in the table."></svg>
+<p id="plotnote"></p></article></section>
+<section><div class="between"><h2>Sample register</h2><label>Show <select id="filter"><option>All</option><option>Frontier</option><option>Eligible</option><option>Incomplete</option><option>Outside</option></select></label></div>
+<div class="scroll" tabindex="0" aria-label="Scroll measurements"><table><thead><tr><th>Sample</th><th>kg/m³</th><th>GPa</th><th>Cost/kg</th><th>Screen</th><th>Details</th><th>Source</th></tr></thead><tbody id="records"></tbody></table></div>
+<p id="foot"></p></section>
+<footer>Local session only. Export before leaving. This is a preliminary screen. Verify material identity, units, measurement uncertainty and suitability separately.</footer></main>
+<script src="screening.js"></script><script src="display.js"></script></body></html>
